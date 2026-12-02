@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToC Production Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+    <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="ic-cash" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="ic-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></symbol>
+    <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+    <symbol id="ic-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+    <symbol id="ic-cube" viewBox="0 0 24 24"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/><path d="M4 6.5l8 4.5 8-4.5M12 11v11"/></symbol>
+    <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h0"/></symbol>
+    <symbol id="ic-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol>
+    <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+
+    <!-- isometric machine assets (slate grey; currentColor = machine-group accent) -->
+    <symbol id="mx-base" viewBox="0 0 40 40"><path d="M20 14L36 22 20 30 4 22Z" fill="#8b93a7"/><path d="M4 22L20 30v8L4 30Z" fill="#5b6275"/><path d="M20 30l16-8v8l-16 8Z" fill="#434a5c"/><path d="M6 25.5l6 3v3.6l-6-3Z" fill="currentColor"/></symbol>
+    <symbol id="mx-piece" viewBox="0 0 40 40"><path d="M20 21l4 2-4 2-4-2Z" fill="#e8ebf0"/><path d="M16 23l4 2v3l-4-2Z" fill="#b8bec9"/><path d="M20 25l4-2v3l-4 2Z" fill="#9aa2b5"/></symbol>
+    <symbol id="mx-mill" viewBox="0 0 40 40"><use href="#mx-base"/><path d="M20 4l10 5-10 5-10-5Z" fill="#9aa2b5"/><path d="M10 9l10 5v10L10 19Z" fill="#5b6275"/><path d="M20 14l10-5v10l-10 5Z" fill="#434a5c"/><rect x="18.5" y="12" width="3" height="8" fill="#c3c9d6"/><rect x="16.5" y="19" width="7" height="4" rx=".6" fill="#2f3542"/><path d="M14 24l4 2-4 2-4-2Z" fill="#e8ebf0"/><path d="M10 26l4 2v3l-4-2Z" fill="#b8bec9"/><path d="M14 28l4-2v3l-4 2Z" fill="#9aa2b5"/></symbol>
+    <symbol id="mx-drill" viewBox="0 0 40 40"><use href="#mx-base"/><rect x="27" y="4" width="4" height="20" fill="#5b6275"/><rect x="27" y="4" width="1.5" height="20" fill="#9aa2b5"/><rect x="13" y="5" width="18" height="6" rx="1" fill="#6f7686"/><rect x="13" y="5" width="18" height="1.5" fill="#9aa2b5"/><rect x="17" y="11" width="6" height="3" fill="#2f3542"/><path d="M18.5 14h3L20 21Z" fill="#c3c9d6"/><use href="#mx-piece"/></symbol>
+    <symbol id="mx-laser" viewBox="0 0 40 40"><use href="#mx-base"/><path d="M20 19l10 5-10 5-10-5Z" fill="#e8ebf0" opacity=".9"/><rect x="6" y="10" width="3" height="14" fill="#5b6275"/><rect x="31" y="10" width="3" height="14" fill="#5b6275"/><rect x="6" y="8" width="28" height="3.5" rx="1" fill="#6f7686"/><rect x="6" y="8" width="28" height="1.2" fill="#9aa2b5"/><rect x="17" y="11" width="6" height="5" rx=".6" fill="#2f3542"/><rect x="19.4" y="16" width="1.2" height="6.5" fill="#e31e24"/><circle cx="20" cy="22.5" r="2.2" fill="#e31e24" opacity=".45"/><circle cx="20" cy="22.5" r=".9" fill="#fff"/></symbol>
+    <symbol id="mx-trim" viewBox="0 0 40 40"><use href="#mx-base"/><path d="M20 20l10 5-10 5-10-5Z" fill="#e8ebf0" opacity=".9"/><rect x="8" y="6" width="3" height="18" fill="#5b6275"/><rect x="29" y="6" width="3" height="18" fill="#5b6275"/><rect x="8" y="6" width="24" height="3" fill="#6f7686"/><path d="M11 10h18v7L11 13Z" fill="#c3c9d6"/><path d="M11 13l18 4v1.3l-18-4Z" fill="#2f3542"/></symbol>
+    <symbol id="mx-assy" viewBox="0 0 40 40"><use href="#mx-base"/><path d="M14 20l4 2-4 2-4-2Z" fill="#e8ebf0"/><path d="M10 22l4 2v3l-4-2Z" fill="#b8bec9"/><path d="M14 24l4-2v3l-4 2Z" fill="#9aa2b5"/><path d="M22 24l4 2-4 2-4-2Z" fill="#f5a524"/><path d="M18 26l4 2v3l-4-2Z" fill="#c47f14"/><path d="M22 28l4-2v3l-4 2Z" fill="#a3690f"/><ellipse cx="29" cy="22" rx="4" ry="2" fill="#434a5c"/><rect x="25" y="18" width="8" height="4" fill="#5b6275"/><ellipse cx="29" cy="18" rx="4" ry="2" fill="#9aa2b5"/><path d="M29 18L22 7" stroke="#6f7686" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M22 7l-9 6" stroke="#9aa2b5" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="7" r="2" fill="#c3c9d6"/><rect x="10.5" y="12" width="5" height="4" rx=".8" fill="#2f3542"/></symbol>
+    <!-- WIP cube token (currentColor = cube colour) -->
+    <symbol id="mx-cube" viewBox="0 0 16 16"><path d="M8 2l6 3-6 3-6-3Z" fill="currentColor"/><path d="M8 2l6 3-6 3-6-3Z" fill="#fff" opacity=".35"/><path d="M2 5l6 3v6l-6-3Z" fill="currentColor"/><path d="M2 5l6 3v6l-6-3Z" fill="#000" opacity=".22"/><path d="M8 8l6-3v6l-6 3Z" fill="currentColor"/><path d="M8 8l6-3v6l-6 3Z" fill="#000" opacity=".42"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== start screen ===== -->
+<div id="start" class="start">
+  <div class="start-card">
+    <img src="qub-amic-logo.webp" alt="Queen's University Belfast - AMIC" class="start-logo">
+    <div>
+      <h1>ToC <em>Production</em> Game</h1>
+      <p class="start-sub">Queen's University Belfast · AMIC · Theory of Constraints</p>
+    </div>
+    <div class="card scenario-card" id="scenario-card"></div>
+    <div class="card how">
+      <div class="card-title">How to play</div>
+      <ol>
+        <li><b>Buy raw material</b> at the bottom of the plant. Cash is tight and expenses fall due every week.</li>
+        <li><b>Assign machines to operations.</b> Each machine group has only a few machines. A machine must be set up for an operation before it can run it, and it remembers its last set-up.</li>
+        <li><b>Feed the assemblies.</b> B2 and D5 need one unit from each of their inputs before they can start.</li>
+        <li><b>Ship finished products</b> at the top. Shipping is automatic while demand remains; unmet demand carries over as backlog.</li>
+        <li><b>Watch the Weekly Report.</b> Profit = Throughput − Expenses. Find the constraint, exploit it, subordinate everything else.</li>
+      </ol>
+    </div>
+    <div class="start-actions">
+      <button class="btn btn-primary" id="btn-start-game"><svg class="i"><use href="#ic-play"/></svg>Start the A Plant</button>
+      <button class="btn btn-secondary" id="btn-start-settings"><svg class="i"><use href="#ic-gear"/></svg>Settings</button>
+      <button class="theme-toggle" id="theme-toggle-start" title="Toggle dark / light" type="button"><span class="tt-sun"><svg class="i"><use href="#ic-sun"/></svg></span><span class="tt-moon"><svg class="i"><use href="#ic-moon"/></svg></span></button>
+    </div>
+    <p class="start-credit">A 2026 remake of the Production Simulation Game (Argenta Ltd, 2003). The simulation rules, data and scoring are unchanged; the interface and the coach are new.</p>
+  </div>
+</div>
+
+<!-- ===== game ===== -->
+<div id="app" class="app" hidden style="display:contents">
+  <header class="header">
+    <div class="logo">
+      <img src="qub-amic-logo.webp" alt="Queen's University Belfast - AMIC" class="logo-image">
+      <div class="app-title">
+        <h1>ToC Production Game</h1>
+        <span id="app-sub">Theory of Constraints · A Plant</span>
+      </div>
+    </div>
+    <div class="vdiv"></div>
+    <div class="clock">
+      <svg class="i"><use href="#ic-clock"/></svg>
+      <span id="clock-week">Week 1 · Day 1</span><span>·</span><span class="clock-time" id="clock-time">00:00</span>
+    </div>
+    <div class="vdiv"></div>
+    <div class="pace">
+      <span class="pace-label">Pace:</span>
+      <div class="pace-pills" id="pace-pills"></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="btn-run"><svg class="i"><use href="#ic-play"/></svg><span id="btn-run-text">Start</span></button>
+      <button class="btn btn-secondary" id="btn-restart"><svg class="i"><use href="#ic-restart"/></svg>Restart</button>
+      <button class="btn btn-secondary" id="btn-settings"><svg class="i"><use href="#ic-gear"/></svg>Settings</button>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle dark / light" type="button"><span class="tt-sun"><svg class="i"><use href="#ic-sun"/></svg></span><span class="tt-moon"><svg class="i"><use href="#ic-moon"/></svg></span></button>
+    </div>
+  </header>
+
+  <div class="over-banner" id="over-banner" hidden>
+    <span id="over-text">Game over</span>
+    <button class="btn btn-sm" id="btn-over-report">Show final report</button>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi" id="kpi-cash-box"><div class="kpi-ico"><svg class="i"><use href="#ic-cash"/></svg></div><div><div class="kpi-l">Cash</div><div class="kpi-v" id="kpi-cash">£0</div></div></div>
+    <div class="kpi" id="kpi-exp-box"><div class="kpi-ico"><svg class="i"><use href="#ic-calc"/></svg></div><div><div class="kpi-l">Weekly Expenses</div><div class="kpi-v" id="kpi-exp">£0</div></div></div>
+    <div class="kpi" id="kpi-sales-box"><div class="kpi-ico"><svg class="i"><use href="#ic-chart"/></svg></div><div><div class="kpi-l">Sales This Week</div><div class="kpi-v" id="kpi-sales">£0</div></div></div>
+    <div class="kpi" id="kpi-backlog-box"><div class="kpi-ico"><svg class="i"><use href="#ic-box"/></svg></div><div><div class="kpi-l">Backlog Units</div><div class="kpi-v" id="kpi-backlog">0</div></div></div>
+    <div class="kpi" id="kpi-inv-box"><div class="kpi-ico"><svg class="i"><use href="#ic-cube"/></svg></div><div><div class="kpi-l">Inventory Value</div><div class="kpi-v" id="kpi-inv">£0</div></div></div>
+  </div>
+
+  <main class="body">
+    <aside class="panel panel-left">
+      <div class="panel-title">Machine Groups</div>
+      <div class="groups" id="machines"></div>
+    </aside>
+    <section class="plant">
+      <div class="plant-head">
+        <span class="plant-title">Plant · routing and buffers</span>
+        <div class="legend" id="legend-groups"></div>
+        <div class="legend">
+          <span><i></i> empty slot</span><span><i class="on"></i> machine on operation</span><span><i class="bar"></i> set-up / processing</span><span><i class="starved"></i> starved</span><span><svg class="mx mx-legend" style="color:#f5a524"><use href="#mx-cube"/></svg> WIP in buffer</span><span><i class="lamp"></i> running</span>
+        </div>
+      </div>
+      <div class="plant-svg-wrap" id="plant"></div>
+    </section>
+    <aside class="panel panel-right">
+      <div class="panel-title">Coach
+        <label class="mute right" id="mute-label" title="Mute pop-up tips (the panel still updates)"><input type="checkbox" id="coach-mute"><svg class="i"><use href="#ic-sound"/></svg><span id="mute-text">Mute</span></label>
+      </div>
+      <div class="coach-body">
+        <div class="card constraint-card" id="constraint-card"></div>
+        <div class="sec-title">Top Tips</div>
+        <div class="tips" id="tips"></div>
+        <div class="sec-title">Event Log <button class="link" id="log-toggle">View all →</button></div>
+        <div class="log short" id="log"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- ===== dialogs ===== -->
+<dialog id="dlg-assign">
+  <div class="dlg-head"><div><div class="eyebrow">Allocate operation</div><h2 id="assign-title">Machine</h2></div><span class="muted" id="assign-status"></span></div>
+  <div class="dlg-body">
+    <div class="row">
+      <div class="field"><label>Machine</label><select id="assign-machine"></select></div>
+      <div class="field"><label>Operation</label><select id="assign-op"></select></div>
+      <div class="field" style="flex:.6"><label>Quantity</label><input type="number" id="assign-qty" min="1" step="1" placeholder="until stopped"></div>
+    </div>
+    <div class="op-desc" id="assign-desc"></div>
+    <div class="field"><label>Queue</label><div class="queue" id="assign-queue"></div></div>
+    <div class="err" id="assign-err"></div>
+  </div>
+  <div class="dlg-foot">
+    <div class="left"><button class="btn btn-danger btn-sm" id="assign-stop">Stop machine</button></div>
+    <button class="btn btn-secondary" id="assign-cancel">Cancel</button>
+    <button class="btn btn-secondary" id="assign-append">Add to queue</button>
+    <button class="btn btn-primary" id="assign-now">Assign now</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-buy">
+  <div class="dlg-head"><div><div class="eyebrow">Buy raw material</div><h2 id="buy-title">Alloy</h2></div></div>
+  <div class="dlg-body">
+    <div class="info-grid" id="buy-info"></div>
+    <div class="field"><label>Enter amount to buy</label><input type="number" id="buy-qty" min="1" step="1" value="10"></div>
+    <div class="info-grid" id="buy-calc"></div>
+    <div class="err" id="buy-err"></div>
+  </div>
+  <div class="dlg-foot"><button class="btn btn-secondary" id="buy-cancel">Cancel</button><button class="btn btn-primary" id="buy-ok">Buy</button></div>
+</dialog>
+
+<dialog id="dlg-day">
+  <div class="dlg-head"><div><div class="eyebrow">End of day</div><h2 id="day-title">End of day 1</h2></div></div>
+  <div class="dlg-body"><div class="stats" id="day-stats"></div><div class="debrief" id="day-notes"></div></div>
+  <div class="dlg-foot"><button class="btn btn-primary" id="day-ok">OK — continue</button></div>
+</dialog>
+
+<dialog id="dlg-report" class="wide">
+  <div class="dlg-head"><div><div class="eyebrow">Weekly report</div><h2 id="report-title">Week 1</h2></div></div>
+  <div class="dlg-body" id="report-body"></div>
+  <div class="dlg-foot"><button class="btn btn-primary" id="report-close">Close</button></div>
+</dialog>
+
+<dialog id="dlg-settings">
+  <div class="dlg-head"><div><div class="eyebrow">Settings</div><h2>Game parameters</h2></div></div>
+  <div class="dlg-body" id="settings-body"></div>
+  <div class="dlg-foot">
+    <div class="left"><button class="btn btn-secondary btn-sm" id="settings-export">Copy as .dat</button><button class="btn btn-secondary btn-sm" id="settings-import">Import pasted .dat</button></div>
+    <button class="btn btn-secondary" id="settings-cancel">Cancel</button>
+    <button class="btn btn-primary" id="settings-apply">Apply and restart</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-confirm">
+  <div class="dlg-head"><div><div class="eyebrow">Confirm</div><h2 id="confirm-title">Are you sure?</h2></div></div>
+  <div class="dlg-body"><div id="confirm-body" class="op-desc"></div></div>
+  <div class="dlg-foot"><button class="btn btn-secondary" id="confirm-no">No</button><button class="btn btn-primary" id="confirm-yes">Yes</button></div>
+</dialog>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="coach.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
